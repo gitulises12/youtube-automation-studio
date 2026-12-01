@@ -1,0 +1,1 @@
+kokoro_em_alex_ref.wav: generado con Kokoro-82M (voz em_alex, Apache-2.0). No es la voz de ninguna persona real.

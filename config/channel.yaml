@@ -1,0 +1,48 @@
+# Configuración del canal. Las Skills leen este archivo; cambiar de nicho o de marca se hace aquí.
+channel:
+  id: causa-raiz
+  name: "CAUSA RAÍZ"            # PROVISIONAL: comprobar el @handle al crear el canal
+  language: es
+  audience: "Hispanohablantes de 18 a 45 años, curiosos de la ingeniería, la aviación y la ciencia"
+  promise: "No es morbo, es entender. Ningún desastre tiene una sola causa."
+  niche: "Desastres e ingeniería con enfoque forense: la cadena de decisiones detrás de cada fallo"
+  cadence: "1 documental por semana"
+
+production:
+  target_minutes: [8, 15]
+  voice: {engine: qwen, lang: es, warm: false, ref_audio: library/voices/reference/kokoro_em_alex_ref.wav}   # elegida por el usuario el 2026-11-30 (Qwen3-TTS 0.6B, Apache-2.0); ~2 h por documental en CPU
+  resolution: [1920, 1080]
+  fps: 30
+  loudness_lufs: -14
+
+modes:   # se elige al crear cada proyecto (new_project.py --mode)
+  documental:
+    tone: "Serio e investigativo: archivo, diagramas técnicos, conclusión rigurosa"
+    visuals: [archive_image, archive_video, diagram, map, timeline, chart, title_card]
+    music: [tension_low, investigation, aftermath]
+    target_minutes: [8, 15]
+  dinamico:
+    tone: "Entretenimiento con rigor: dibujos animados, humor sutil, ritmo rápido y pregunta final para comentarios"
+    visuals: [cartoon_scene, kinetic_text, question_card, diagram, map, timeline, chart]
+    music: [playful, investigation]
+    sfx: true
+    target_minutes: [6, 12]
+    humor_rules: "Humor sobre decisiones, burocracia y situaciones; nunca sobre víctimas. Tono serio al hablar de víctimas."
+
+brand:
+  palette:
+    carbon: "#14171C"
+    paper: "#E8E4DA"
+    amber: "#F2A900"
+    failure_red: "#C8102E"
+    blueprint: "#1F4E79"
+    muted: "#5B6270"
+  fonts:
+    display: "IBM Plex Sans Condensed"
+    mono: "IBM Plex Mono"
+
+editorial:
+  sensitivity_min_years: 5        # evitar tragedias más recientes salvo ángulo informativo claro
+  no_photorealistic_ai: true
+  forbidden_licenses: [NC, ND, unknown, fair-use]
+  upload_privacy: private         # SIEMPRE; publicar es decisión del usuario

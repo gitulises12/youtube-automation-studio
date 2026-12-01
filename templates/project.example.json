@@ -1,0 +1,58 @@
+{
+  "_nota": "EJEMPLO DE FORMATO. Los datos de este archivo NO están verificados y no deben reutilizarse en un guion.",
+  "schema": "project/1",
+  "slug": "2027-01-armero-1985",
+  "title": "Armero: la tragedia que la ciencia predijo",
+  "channel": "causa-raiz",
+  "created": "2027-01-04",
+  "target_minutes": [
+    10,
+    14
+  ],
+  "voice": {
+    "engine": "kokoro",
+    "voice": "em_alex",
+    "speed": 0.95,
+    "lang": "es"
+  },
+  "stage": 4,
+  "stages": {
+    "1": {
+      "name": "tema",
+      "status": "done",
+      "updated": "2027-01-04"
+    },
+    "2": {
+      "name": "investigacion",
+      "status": "done",
+      "updated": "2027-01-05"
+    },
+    "3": {
+      "name": "verificacion",
+      "status": "done",
+      "updated": "2027-01-05"
+    },
+    "4": {
+      "name": "guion",
+      "status": "in_progress",
+      "updated": "2027-01-06"
+    }
+  },
+  "approvals": {
+    "script": null,
+    "delivery": null,
+    "publish": null
+  },
+  "youtube": {
+    "video_id": null,
+    "privacy": "private",
+    "published_at": null
+  },
+  "log": [
+    {
+      "date": "2027-01-04",
+      "stage": 1,
+      "event": "Tema elegido desde research/topics.md (puntuación 4.3/5)"
+    }
+  ]
+}

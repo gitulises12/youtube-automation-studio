@@ -1,0 +1,43 @@
+{
+  "_nota": "EJEMPLO DE FORMATO. Los datos de este archivo NO están verificados y no deben reutilizarse en un guion.",
+  "sources": [
+    {
+      "id": "F01",
+      "title": "Volcano Hazards at Nevado del Ruiz, Colombia",
+      "author": "USGS Volcano Hazards Program",
+      "publisher": "U.S. Geological Survey",
+      "date": "1990",
+      "url": "https://pubs.usgs.gov/",
+      "type": "official_report",
+      "reliability": "A",
+      "accessed": "2027-01-05"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "text": "Armero tenía unos 23.000 habitantes y la mayoría murió la noche del 13 de noviembre de 1985.",
+      "source_ids": [
+        "F01",
+        "F02"
+      ],
+      "status": "verified",
+      "notes": "Cifras de víctimas varían entre fuentes (≈20.000–23.000); el guion dice 'veintitrés mil habitantes', no víctimas."
+    }
+  ],
+  "assets": [
+    {
+      "id": "A001",
+      "path": "assets/images/A001_ruiz_hazard_map.jpg",
+      "origin_url": "https://commons.wikimedia.org/wiki/File:EXAMPLE.jpg",
+      "author": "USGS",
+      "license": "PD-USGov",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "attribution": "Imagen: USGS (dominio público)",
+      "modified": true,
+      "ai_generated": false,
+      "realistic_synthetic": false,
+      "notes": "Recortado y coloreado."
+    }
+  ]
+}

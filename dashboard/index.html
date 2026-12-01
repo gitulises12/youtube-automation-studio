@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio · CAUSA RAÍZ</title>
+<style>
+@font-face{font-family:"Plex Cond";src:url(/fonts/IBMPlexSansCondensed-Regular.ttf)}
+@font-face{font-family:"Plex Cond";font-weight:600;src:url(/fonts/IBMPlexSansCondensed-SemiBold.ttf)}
+@font-face{font-family:"Plex Cond";font-weight:700;src:url(/fonts/IBMPlexSansCondensed-Bold.ttf)}
+@font-face{font-family:"Plex Mono";src:url(/fonts/IBMPlexMono-Regular.ttf)}
+:root{--carbon:#14171C;--panel:#1B1F26;--line:#2A303A;--paper:#E8E4DA;--muted:#8A92A0;--amber:#F2A900;--red:#E0374F;--green:#4FB286;--blue:#1F4E79}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--carbon);color:var(--paper);font:16px/1.5 "Plex Cond",system-ui,sans-serif}
+.mono{font-family:"Plex Mono",ui-monospace,monospace}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:320px 1fr;height:100vh}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{padding:22px 22px 14px;border-bottom:1px solid var(--line)}
+.brand h1{margin:0;font-size:26px;letter-spacing:.06em;font-weight:700}
+.brand h1 span{color:var(--amber)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.newp{display:flex;gap:6px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.newp input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:var(--carbon);font-weight:600}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.list{overflow:auto;flex:1}
+.item{padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;border-left:3px solid transparent}
+.item:hover{background:var(--panel)}
+.item.active{background:var(--panel);border-left-color:var(--amber)}
+.item .t{font-weight:600}
+.item .n{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-family:"Plex Mono";font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
+.tag.wait{border-color:var(--amber);color:var(--amber)}
+.tag.err{border-color:var(--red);color:var(--red)}
+.tag.ok{border-color:var(--green);color:var(--green)}
+main{overflow:auto;min-height:0}
+.head{padding:22px 32px 0;position:sticky;top:0;background:var(--carbon);z-index:2;border-bottom:1px solid var(--line)}
+.head h2{margin:0 0 4px;font-size:30px;font-weight:700}
+.head .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.tabs{display:flex;gap:2px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--muted);cursor:pointer}
+.tabs button.on{color:var(--paper);border-bottom-color:var(--amber)}
+.body{padding:26px 32px 60px;max-width:1240px}
+.pipe{display:grid;grid-template-columns:repeat(17,1fr);gap:4px;margin:6px 0 22px}
+.pipe div{height:34px;border-radius:4px;background:var(--panel);border:1px solid var(--line);font:11px "Plex Mono";display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.pipe .done{background:#23382f;border-color:var(--green);color:var(--green)}
+.pipe .cur{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.pipe .gate{border-style:dashed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.card h3{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px}
+.kv b{color:var(--muted);font-weight:400}
+ul.msgs{margin:0;padding-left:18px;font-size:14px}
+ul.msgs li.e{color:var(--red)} ul.msgs li.w{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td img{width:120px;border-radius:4px;display:block}
+.md h1,.md h2,.md h3{margin:18px 0 8px;line-height:1.2} .md h1{font-size:24px} .md h2{font-size:19px;color:var(--amber)} .md h3{font-size:16px}
+.md p{margin:8px 0} .md code{font-family:"Plex Mono";background:var(--carbon);padding:1px 5px;border-radius:3px;font-size:13px}
+.md table{margin:10px 0}
+video{width:100%;border-radius:8px;background:#000}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.thumbs figure{margin:0} .thumbs img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.thumbs figcaption{font-size:12px;color:var(--muted);font-family:"Plex Mono"}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.asset{background:var(--carbon);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}
+.asset img{width:100%;height:130px;object-fit:cover;display:block;background:#000}
+.asset .ph{height:130px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:"Plex Mono"}
+.asset div.c{padding:8px 10px}
+.gatebox textarea{width:100%;min-height:70px;background:var(--carbon);border:1px solid var(--line);border-radius:6px;padding:8px}
+.gatebox .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.empty{color:var(--muted);padding:60px 32px}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--panel);border:1px solid var(--amber);padding:12px 16px;border-radius:8px;max-width:420px;display:none;z-index:9}
+.warnbar{background:#3a2c0a;border:1px solid var(--amber);color:var(--amber);border-radius:8px;padding:8px 14px;margin-bottom:16px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><h1>CAUSA <span>RAÍZ</span></h1><p>Estudio de producción · panel local</p></div>
+    <form class="newp" id="newp" style="flex-wrap:wrap"><input id="newtitle" placeholder="Título de un proyecto nuevo…" aria-label="Título del proyecto nuevo"><button class="btn primary">Crear</button>
+      <select id="newmode" aria-label="Modalidad" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px"><option value="documental">Documental (serio)</option><option value="dinamico">Dinámico (dibujos animados y humor)</option></select></form>
+    <div class="list" id="list"></div>
+    <div style="padding:12px 16px;border-top:1px solid var(--line)"><button class="btn" id="btn-analytics" style="width:100%">Analítica del canal</button></div>
+  </aside>
+  <main id="main"><div class="empty">Elige un proyecto o crea uno nuevo.</div></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STAGES=["Tema","Investigación","Verificación","Guion","Retención","Storyboard","Recursos","Narración","Audio","Montaje","Subtítulos","Miniatura","SEO","Auditoría","Entrega","Publicación","Analítica"];
+let state={slug:null,tab:"resumen",data:null};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",4500)}
+async function api(url,opts){const r=await fetch(url,opts);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.statusText);return j}
+
+function md(src){ // markdown mínimo y seguro
+  if(!src)return '<p class="mono" style="color:var(--muted)">— sin documento todavía —</p>';
+  const lines=esc(src).split(/\r?\n/);let out=[],i=0;
+  const inline=s=>s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/_([^_]+)_/g,"<i>$1</i>").replace(/&lt;sub&gt;(.*?)&lt;\/sub&gt;/g,'<small style="color:var(--muted)">$1</small>');
+  while(i<lines.length){const l=lines[i];
+    if(/^\|/.test(l)){let rows=[];while(i<lines.length&&/^\|/.test(lines[i])){if(!/^\|[\s|:-]+\|$/.test(lines[i]))rows.push(lines[i]);i++}
+      out.push("<table>"+rows.map((r,k)=>"<tr>"+r.split("|").slice(1,-1).map(c=>k?`<td>${inline(c.trim())}</td>`:`<th>${inline(c.trim())}</th>`).join("")+"</tr>").join("")+"</table>");continue}
+    let m;
+    if(m=l.match(/^(#{1,3})\s+(.*)/))out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`);
+    else if(/^\s*[-*]\s+/.test(l)){let items=[];while(i<lines.length&&/^\s*[-*]\s+/.test(lines[i]))items.push(`<li>${inline(lines[i++].replace(/^\s*[-*]\s+/,""))}</li>`);out.push(`<ul>${items.join("")}</ul>`);continue}
+    else if(l.trim())out.push(`<p>${inline(l)}</p>`);
+    i++}
+  return '<div class="md">'+out.join("")+"</div>"}
+
+async function loadList(){
+  const items=await api("/api/projects");
+  $("#list").innerHTML=items.length?items.map(p=>{
+    const wait=/ESPERA/.test(p.next);const tags=[`<span class="tag">E${p.stage}</span>`];
+    if(p.test)tags.push('<span class="tag">PRUEBA</span>');
+    tags.push(p.mode==="dinamico"?'<span class="tag wait">DINÁMICO</span>':'<span class="tag">DOCUMENTAL</span>');
+    if(wait)tags.push('<span class="tag wait">TE ESPERA</span>');
+    if(p.errors)tags.push(`<span class="tag err">${p.errors} errores</span>`);
+    if(p.has_video)tags.push('<span class="tag ok">vídeo</span>');
+    return `<div class="item ${p.slug===state.slug?"active":""}" data-slug="${esc(p.slug)}" tabindex="0"><div class="t">${esc(p.title)}</div><div class="n">${esc(p.next)}</div><div>${tags.join("")}</div></div>`}).join(""):'<div class="empty">Sin proyectos.</div>';
+  document.querySelectorAll(".item").forEach(el=>{const go=()=>openProject(el.dataset.slug);el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go()}})}
+
+async function openProject(slug,tab){state.slug=slug;state.tab=tab||state.tab||"resumen";state.data=await api("/api/project/"+encodeURIComponent(slug));render();loadList()}
+
+const F=p=>`/file/${encodeURIComponent(state.slug)}/${p.split("/").map(encodeURIComponent).join("/")}`;
+const TABS={resumen:"Resumen",guion:"Guion",investigacion:"Investigación",recursos:"Recursos",video:"Vídeo y entrega"};
+
+function render(){
+  const d=state.data,m=d.meta,s=d.summary;
+  $("#main").innerHTML=`<div class="head"><h2>${esc(m.title)}</h2><div class="sub mono">${esc(m.slug)} · ${esc(s.next)}</div>
+    <div class="tabs">${Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k===state.tab?"on":""}">${v}</button>`).join("")}</div></div>
+    <div class="body">${m.test?'<div class="warnbar">Proyecto de PRUEBA: datos sin verificar formalmente. No publicable.</div>':""}${VIEWS[state.tab](d)}</div>`;
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-gate]").forEach(b=>b.onclick=()=>decide(b.dataset.gate,b.dataset.decision))}
+
+const VIEWS={
+ resumen(d){const m=d.meta,v=d.validation,a=m.approvals||{};
+  const pipe=STAGES.map((n,i)=>{const st=(m.stages||{})[i+1]?.status;const cls=st==="done"?"done":(m.stage===i+1?"cur":"");
+    return `<div class="${cls} ${[5,15].includes(i+1)?"gate":""}" title="${i+1}. ${n}${[5,15].includes(i+1)?" (puerta humana)":""}">${i+1}</div>`}).join("");
+  const ap=g=>a[g]?`${a[g].decision==="approved"?"✅ aprobado":"❌ rechazado"} · ${esc(a[g].date)} · ${esc(a[g].comment)}`:"pendiente";
+  return `<div class="pipe">${pipe}</div>
+  <div class="grid2"><div class="card"><h3>Estado</h3><div class="kv">
+    <b>Modalidad</b><span>${m.mode==="dinamico"?"Dinámico (entretenimiento)":"Documental (serio)"}</span>
+    <b>Duración est.</b><span>${v.info.est_minutes??"—"} min · ${v.info.segments??0} segmentos</span>
+    <b>Voz</b><span class="mono">${esc(typeof m.voice?.voice==="object"?Object.entries(m.voice.voice).map(([k,w])=>`${k} ${Math.round(w*100)}%`).join(" + "):m.voice?.voice)} · vel. ${m.voice?.speed}${m.voice?.warm?" · cálida":""}</span>
+    <b>Guion</b><span>${ap("script")}</span><b>Entrega</b><span>${ap("delivery")}</span><b>Publicación</b><span>${ap("publish")}</span>
+    <b>Contenido sintético</b><span>${v.info.requires_synthetic_disclosure?"⚠ declarar en YouTube Studio":"no requiere declaración"}</span></div></div>
+   <div class="card"><h3>Validación · ${v.errors.length} errores · ${v.warnings.length} avisos</h3>
+    ${v.errors.length+v.warnings.length?`<ul class="msgs">${v.errors.map(e=>`<li class="e">${esc(e)}</li>`).join("")}${v.warnings.map(w=>`<li class="w">${esc(w)}</li>`).join("")}</ul>`:'<p>Sin problemas.</p>'}</div></div>
+  <div class="card"><h3>Registro</h3><table>${(m.log||[]).slice().reverse().slice(0,12).map(l=>`<tr><td class="mono">${esc(l.date)}</td><td class="mono">E${l.stage}</td><td>${esc(l.event)}</td></tr>`).join("")}</table></div>
+  ${gateBox(d,"script","¿Apruebas este guion?","Tras aprobarlo se pasa al storyboard, la voz y el montaje.")}`},
+ guion(d){return `<div class="card"><h3>Segmentos</h3><table><tr><th>ID</th><th>Parte</th><th>Narración</th><th>Visual</th><th>s</th></tr>
+   ${d.segments.map(s=>`<tr><td class="mono">${esc(s.id)}</td><td>${esc(s.part)}</td><td>${esc(s.narration)}${s.claims.length?`<div class="mono" style="font-size:12px;color:var(--muted)">${s.claims.map(esc).join(" · ")}</div>`:""}</td>
+   <td>${s.asset?`<img loading="lazy" src="${F(s.asset)}" alt="">`:""}<span class="mono" style="font-size:12px">${esc(s.visual)}</span><div style="font-size:12px;color:var(--muted)">${esc(s.description)}</div></td><td class="mono">${s.seconds!=null?Number(s.seconds).toFixed(1):""}</td></tr>`).join("")}</table></div>
+   <div class="card"><h3>Guion legible</h3>${md(d.docs.script)}</div>${gateBox(d,"script","¿Apruebas este guion?","")}`},
+ investigacion(d){const r=d.registers;return `<div class="card"><h3>Brief</h3>${md(d.docs.brief)}</div>
+   <div class="card"><h3>Fuentes (${r.sources.length})</h3><table><tr><th>ID</th><th>Fuente</th><th>Tipo</th><th>Fiab.</th></tr>${r.sources.map(s=>`<tr><td class="mono">${esc(s.id)}</td><td>${esc(s.title)}<div style="font-size:12px;color:var(--muted)">${esc(s.author)} · ${esc(s.date)} · ${s.url?`<a style="color:var(--amber)" href="${esc(s.url)}" target="_blank" rel="noopener">enlace</a>`:""}</div></td><td>${esc(s.type)}</td><td class="mono">${esc(s.reliability)}</td></tr>`).join("")}</table></div>
+   <div class="card"><h3>Afirmaciones (${r.claims.length})</h3><table><tr><th>ID</th><th>Afirmación</th><th>Estado</th></tr>${r.claims.map(c=>`<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.text)}${c.notes?`<div style="font-size:12px;color:var(--muted)">${esc(c.notes)}</div>`:""}</td><td><span class="tag ${c.status==="verified"?"ok":c.status==="partially"?"wait":"err"}">${esc(c.status)}</span></td></tr>`).join("")}</table></div>
+   <div class="card"><h3>Verificación</h3>${md(d.docs.factcheck)}</div><div class="card"><h3>Notas</h3>${md(d.docs.notes)}</div>`},
+ recursos(d){const a=d.registers.assets;return `<div class="card"><h3>Recursos (${a.length})</h3><div class="assets">${a.map(x=>{const img=/\.(jpe?g|png|webp)$/i.test(x.path||"");
+   return `<div class="asset">${img?`<img loading="lazy" src="${F(x.path)}" alt="">`:`<div class="ph">${esc((x.path||"").split(".").pop())}</div>`}<div class="c"><b class="mono">${esc(x.id)}</b> <span class="tag ${/NC|ND|unknown/.test(x.license)?"err":"ok"}">${esc(x.license)}</span><div style="color:var(--muted)">${esc(x.author)}</div>${x.origin_url&&/^https?:/.test(x.origin_url)?`<a style="color:var(--amber)" href="${esc(x.origin_url)}" target="_blank" rel="noopener">origen</a>`:""}</div></div>`}).join("")}</div></div>
+   <div class="card"><h3>Créditos para la descripción</h3><pre class="mono" style="white-space:pre-wrap;font-size:13px">${esc(d.docs.credits||"— ejecuta license_audit.py —")}</pre></div>`},
+ video(d){const meta=d.metadata;return `${d.video?`<div class="card"><h3>Vídeo final</h3><video controls preload="metadata" ${d.thumbnails.length?`poster="${F("export/"+d.thumbnails[0])}"`:""} src="${F("export/final.mp4")}">${d.subtitles?`<track default kind="subtitles" srclang="es" label="Español" src="${F("subtitles/es.vtt")}">`:""}</video></div>`:'<div class="card"><h3>Vídeo final</h3><p>Todavía no hay exportación.</p></div>'}
+   ${d.thumbnails.length?`<div class="card"><h3>Miniaturas (variantes A/B)</h3><div class="thumbs">${d.thumbnails.map(t=>`<figure><img src="${F("export/"+t)}?v=${Date.now()}" alt="${esc(t)}"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div></div>`:""}
+   <div class="grid2"><div class="card"><h3>Control de calidad</h3>${md(d.docs.qc)}</div><div class="card"><h3>Cumplimiento</h3>${md(d.docs.compliance)}</div></div>
+   <div class="card"><h3>Metadatos de YouTube</h3>${meta?`<div class="kv"><b>Título</b><span>${esc(meta.title)}</span><b>Privacidad</b><span class="mono">${esc(meta.privacy_status)}</span><b>Etiquetas</b><span>${esc((meta.tags||[]).join(", "))}</span></div><pre class="mono" style="white-space:pre-wrap;font-size:13px">${esc(meta.description)}</pre>`:"<p>— pendiente (etapa 13) —</p>"}</div>
+   ${gateBox(d,"delivery","¿Apruebas este vídeo para subirlo en PRIVADO?","Revisa el vídeo, las miniaturas, los metadatos y la auditoría antes de decidir.")}`}};
+
+function gateBox(d,gate,question,help){const a=(d.meta.approvals||{})[gate];
+  if(a&&a.decision==="approved")return `<div class="card gatebox"><h3>Puerta: ${gate==="script"?"guion":"entrega"}</h3><p>✅ Aprobado el ${esc(a.date)} — ${esc(a.comment)}</p></div>`;
+  return `<div class="card gatebox"><h3>Puerta humana: ${gate==="script"?"guion":"entrega"}</h3><p><b>${question}</b> ${help}</p>
+   <textarea id="cm-${gate}" placeholder="Comentario (obligatorio si rechazas: ¿qué hay que cambiar?)"></textarea>
+   <div class="row"><button class="btn primary" data-gate="${gate}" data-decision="approved">Aprobar</button><button class="btn danger" data-gate="${gate}" data-decision="rejected">Rechazar</button>
+   ${a?`<span class="mono" style="color:var(--red);font-size:13px">Último: rechazado ${esc(a.date)} — ${esc(a.comment)}</span>`:""}</div></div>`}
+
+async function decide(gate,decision){const comment=$("#cm-"+gate).value.trim();
+  if(decision==="rejected"&&!comment)return toast("Escribe qué hay que cambiar antes de rechazar.");
+  if(!confirm(`${decision==="approved"?"Aprobar":"Rechazar"} ${gate==="script"?"el guion":"la entrega"} de este proyecto?`))return;
+  try{const r=await api(`/api/project/${encodeURIComponent(state.slug)}/approve`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({gate,decision,comment})});toast(r.message);openProject(state.slug)}
+  catch(e){toast("Error: "+e.message)}}
+
+$("#newp").onsubmit=async e=>{e.preventDefault();const title=$("#newtitle").value.trim();if(!title)return;
+  try{const r=await api("/api/projects",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,mode:$("#newmode").value})});$("#newtitle").value="";toast("Proyecto creado: "+r.slug);openProject(r.slug,"resumen")}catch(err){toast("Error: "+err.message)}};
+
+$("#btn-analytics").onclick=async()=>{state.slug=null;loadList();const a=await api("/api/analytics");
+  $("#main").innerHTML=`<div class="head"><h2>Analítica del canal</h2><div class="sub">Datos de analytics/videos.csv</div></div><div class="body">${!a.available?'<div class="card"><p>Todavía no hay datos. Cuando el canal publique, exporta las métricas de YouTube Studio a <code class="mono">analytics/videos.csv</code> (formato en la Skill youtube-analytics) o conecta la API en la Fase 10.</p></div>':
+  `<div class="card"><h3>Por vídeo</h3><table><tr><th>Vídeo</th><th>Impr.</th><th>CTR</th><th>% visto</th><th>Subs/1k</th><th>Diagnóstico</th></tr>${a.videos.map(v=>`<tr><td>${esc(v.title)}</td><td class="mono">${v.impressions??""}</td><td class="mono">${v.ctr??""}%</td><td class="mono">${v.avg_pct_viewed!=null?Math.round(v.avg_pct_viewed*100)+"%":""}</td><td class="mono">${v.subs_per_1k!=null?v.subs_per_1k.toFixed(1):""}</td><td>${v.diagnosis.map(esc).join("<br>")}</td></tr>`).join("")}</table></div><div class="card"><h3>Lecciones</h3>${md(a.lessons)}</div>`}</div>`};
+
+// Enlaces directos: #<slug>/<pestaña>  (p. ej. #2026-11-prueba-motor-tacoma/video)
+function fromHash(){const [slug,tab]=decodeURIComponent(location.hash.slice(1)).split("/");
+  if(slug==="analitica")return $("#btn-analytics").click();
+  if(slug)openProject(slug,TABS[tab]?tab:"resumen").catch(e=>toast("Error: "+e.message))}
+const _render=render;render=function(){_render();if(state.slug)history.replaceState(null,"",`#${state.slug}/${state.tab}`)};
+window.addEventListener("hashchange",fromHash);
+loadList();fromHash();
+</script>
+</body>
+</html>

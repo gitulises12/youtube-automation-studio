@@ -1,0 +1,65 @@
+[
+  {
+    "file": "own_pop.wav",
+    "tag": "pop",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Pop corto (aparición) · sintetizado con FFmpeg"
+  },
+  {
+    "file": "own_whoosh.wav",
+    "tag": "whoosh",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Barrido de aire (transición) · sintetizado con FFmpeg"
+  },
+  {
+    "file": "own_ding.wav",
+    "tag": "ding",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Campanita (dato curioso) · sintetizado con FFmpeg"
+  },
+  {
+    "file": "own_tick.wav",
+    "tag": "tick",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Tic-tac de reloj (3 s) · sintetizado con FFmpeg"
+  },
+  {
+    "file": "own_thud.wav",
+    "tag": "thud",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Golpe grave (impacto) · sintetizado con FFmpeg"
+  },
+  {
+    "file": "own_boing.wav",
+    "tag": "boing",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Muelle suave (humor) · sintetizado con FFmpeg"
+  },
+  {
+    "file": "own_rumble.wav",
+    "tag": "rumble",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Retumbar (rotura) · sintetizado con FFmpeg"
+  }
+]

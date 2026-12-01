@@ -1,0 +1,11 @@
+# Entorno principal del motor (.venv) — Python 3.12
+pillow==13.0.0
+numpy==2.5.5
+pyyaml==6.0.4
+requests==2.34.2
+soundfile==0.14.0
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+onnxruntime==1.32.0
+kokoro-onnx==0.6.1
+piper-tts==1.8.0

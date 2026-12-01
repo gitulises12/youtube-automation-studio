@@ -1,0 +1,38 @@
+[
+  {
+    "file": "own_tension_low_01.wav",
+    "tag": "tension_low",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Drone sintetizado con FFmpeg (senos + ruido marrón). Provisional para pruebas."
+  },
+  {
+    "file": "own_investigation_01.wav",
+    "tag": "investigation",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Pulso grave sintetizado con FFmpeg (senos + ruido rosa). Provisional hasta tener pistas de la Biblioteca de audio."
+  },
+  {
+    "file": "own_aftermath_01.wav",
+    "tag": "aftermath",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Acorde lento sintetizado con FFmpeg. Provisional hasta tener pistas de la Biblioteca de audio."
+  },
+  {
+    "file": "own_playful_01.wav",
+    "tag": "playful",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Pulso alegre sintetizado con FFmpeg (modalidad dinámica). Provisional."
+  }
+]

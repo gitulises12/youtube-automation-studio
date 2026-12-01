@@ -1,0 +1,92 @@
+{
+  "_nota": "EJEMPLO DE FORMATO. Los datos de este archivo NO están verificados y no deben reutilizarse en un guion.",
+  "schema": "storyboard/1",
+  "title": "Armero: la tragedia que la ciencia predijo",
+  "style": {
+    "palette": "causa-raiz",
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  "segments": [
+    {
+      "id": "S01",
+      "part": "gancho",
+      "narration": "El 13 de noviembre de 1985, a las once de la noche, una ciudad entera de veintitrés mil habitantes desapareció en menos de quince minutos. Lo más inquietante no es lo que pasó. Es que alguien lo había advertido, por escrito, un mes antes.",
+      "est_seconds": 17,
+      "visual": {
+        "description": "Mapa de riesgo de 1985 que se revela lentamente; un círculo ámbar marca Armero.",
+        "type": "archive_image",
+        "asset_ids": [
+          "A001"
+        ],
+        "motion": "ken_burns_in",
+        "overlay": {
+          "text": "13 NOV 1985 · 23:00",
+          "style": "timestamp"
+        },
+        "prompt": null
+      },
+      "audio": {
+        "music": "tension_low",
+        "music_level": "duck",
+        "sfx": [
+          "clock_tick"
+        ]
+      },
+      "transition_out": "dip_to_black",
+      "source_ids": [
+        "F01",
+        "F02"
+      ],
+      "claim_ids": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "id": "S02",
+      "part": "contexto",
+      "narration": "Para entender por qué, hay que subir cuarenta y ocho kilómetros al oeste, hasta un volcán que llevaba casi siglo y medio dormido.",
+      "est_seconds": 9,
+      "visual": {
+        "description": "Mapa generado por código: Armero → Nevado del Ruiz, línea animada de 48 km.",
+        "type": "map",
+        "asset_ids": [],
+        "motion": "static",
+        "overlay": {
+          "text": "48 km",
+          "style": "label"
+        },
+        "prompt": null,
+        "generator": {
+          "kind": "map_route",
+          "params": {
+            "from": [
+              4.963,
+              -74.904
+            ],
+            "to": [
+              4.895,
+              -75.322
+            ]
+          }
+        }
+      },
+      "audio": {
+        "music": "tension_low",
+        "music_level": "duck",
+        "sfx": []
+      },
+      "transition_out": "crossfade",
+      "source_ids": [
+        "F01"
+      ],
+      "claim_ids": [
+        "C03"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Entornos de Python
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+
+# Recursos pesados o descargables (ver scripts/download_assets.py y scripts/make_sfx.py)
+library/voices/kokoro/
+library/voices/piper/
+library/maps/*.geojson
+library/music/*.wav
+library/sfx/*.wav
+
+# Producción: proyectos, exportaciones y artefactos (cada usuario genera los suyos)
+projects/
+exports/
+build/
+*.mp4
+*.mov
+*.wav
+!library/voices/reference/*.wav
+*.part.wav
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
