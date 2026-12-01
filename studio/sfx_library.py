@@ -162,6 +162,38 @@ def build(only: set[str] | None = None) -> int:
     return added
 
 
+def fetch_id(audio_id: str, tag: str, kind: str, dest_dir: Path | None = None, catalog: bool = True) -> dict | None:
+    """Descarga UNA pista concreta de Openverse por su id (tras elegirla escuchando con Earshot) y la cataloga."""
+    req = urllib.request.Request(API + audio_id + "/", headers=UA)
+    with urllib.request.urlopen(req, timeout=40) as r:
+        meta = json.load(r)
+    lic = license_code(meta.get("license"), meta.get("license_version"))
+    if lic == "unknown" or meta.get("source") not in ("freesound", "jamendo"):
+        print(f"  ✗ {audio_id}: licencia o fuente no permitida ({meta.get('license')}, {meta.get('source')})")
+        return None
+    folder = dest_dir or (LIBRARY / ("sfx" if kind == "sfx" else "music") / "real")
+    folder.mkdir(parents=True, exist_ok=True)
+    ext = Path(urllib.parse.urlparse(meta["url"]).path).suffix or ".mp3"
+    raw, wav = folder / f"{tag}_{audio_id[:8]}{ext}", folder / f"{tag}_{audio_id[:8]}.wav"
+    try:
+        download(meta["url"], raw)
+        to_wav(raw, wav, kind)
+    finally:
+        raw.unlink(missing_ok=True)
+    entry = {"file": f"real/{wav.name}", "tag": tag, "license": lic, "real": True,
+             "author": meta.get("creator") or "desconocido", "title": meta.get("title", ""),
+             "attribution": meta.get("attribution") or "", "license_url": meta.get("license_url", ""),
+             "origin_url": meta.get("foreign_landing_url", ""), "source": meta.get("source"),
+             "duration_s": round((meta.get("duration") or 0) / 1000, 2), "notes": f"Openverse · {meta.get('source')} · id {audio_id}"}
+    if catalog:
+        cat_path, cat = load_catalog(kind)
+        if not any(c.get("origin_url") == entry["origin_url"] and c["tag"] == tag for c in cat):
+            cat.append(entry)
+        save_catalog(cat_path, cat)
+    print(f"  ✓ {tag:12} {lic:10} {entry['title'][:45]} — {entry['author']}")
+    return entry
+
+
 def import_uisfx(sounds_dir: Path, pack: str = "cinematic") -> int:
     """Copia cues de uisfx (CC0) de un 'pack' como efectos de interfaz de la modalidad dinámica."""
     cat_path, cat = load_catalog("sfx")
@@ -194,6 +226,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "build":
         only = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None
         print(f"Añadidos: {build(only)}")
+        return 0
+    if argv[0] == "add":  # add <id> <tag> [sfx|music]
+        fetch_id(argv[1], argv[2], argv[3] if len(argv) > 3 else "sfx")
         return 0
     if argv[0] == "uisfx":
         pack = argv[argv.index("--pack") + 1] if "--pack" in argv else "cinematic"

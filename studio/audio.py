@@ -148,12 +148,21 @@ def sfx_track(project: Project, timeline: list[dict]) -> Path | None:
             options = by_tag.get(item["tag"]) or []
             # varía entre grabaciones de la misma etiqueta según el segmento (no siempre el mismo whoosh)
             entry = options[sum(map(ord, r["id"] + item["tag"])) % len(options)] if options else None
+            if item.get("file"):  # grabación concreta elegida (p. ej. tras escucharla con Earshot)
+                entry = next((c for c in options if c["file"].endswith(item["file"])), entry)
             if not entry:
                 print(f"  aviso: efecto '{item['tag']}' no está en library/sfx/catalog.json ({r['id']})")
                 continue
             data, sr = sf.read(LIBRARY / "sfx" / entry["file"], dtype="float32", always_2d=False)
             if data.ndim > 1:
                 data = data.mean(axis=1)
+            if item.get("dur"):  # ambientes largos (viento, soldadura): recorte con fundidos
+                n = min(len(data), int(float(item["dur"]) * sr))
+                data = data[:n].copy()
+                f_in, f_out = min(n // 4, int(float(item.get("fade_in", 0.05)) * sr)), min(n // 2, int(0.25 * sr))
+                if f_in:
+                    data[:f_in] *= np.linspace(0, 1, f_in, dtype=np.float32)
+                data[n - f_out:] *= np.linspace(1, 0, f_out, dtype=np.float32)
             gain = 10 ** ((SFX_GAIN_DB + float(item.get("gain", 0))) / 20)
             s = int(round((r["start"] + float(item.get("at", 0.15))) * SR))
             # golpes y barridos cortos: el PICO cae en 'at' (una grabación real puede tardar 0,3 s en llegar al golpe);
@@ -188,7 +197,7 @@ def run(project: Project) -> dict:
     premix = project.path("build", "premix.wav")
     if music:
         run_ffmpeg(["-i", voice, "-i", music, "-filter_complex",
-                    f"[1:a]volume={MUSIC_GAIN_DB}dB[m];[0:a]asplit[v1][v2];"
+                    f"[1:a]volume={project.meta.get('music_gain_db', MUSIC_GAIN_DB)}dB[m];[0:a]asplit[v1][v2];"
                     "[m][v2]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=450:makeup=1[duck];"
                     "[v1][duck]amix=inputs=2:normalize=0:duration=first", "-ar", SR, premix])
     else:

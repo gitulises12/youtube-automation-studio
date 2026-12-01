@@ -54,13 +54,18 @@ WARM_CHAIN = ("asetrate=24000*0.97,aresample=24000,atempo=1.0309,"
 
 #: Modalidad dinámica: un 6 % más rápida (sin cambiar el tono) y más presencia en medios-agudos.
 ENERGY_CHAIN = "atempo=1.06,equalizer=f=2800:t=q:w=1.2:g=2.5,equalizer=f=180:t=q:w=1.0:g=-1.5"
+# Shorts: más rápida, más presencia y algo de compresión para que "empuje" (voice.style = "short")
+SHORT_CHAIN = ("atempo=1.16,acompressor=threshold=-20dB:ratio=3:attack=5:release=60,"
+               "equalizer=f=3000:t=q:w=1.2:g=3,equalizer=f=160:t=q:w=1.0:g=-1")
 
 
 def post_chain(cfg: dict, mode: str = "documental") -> str:
     parts = [EDGE_TRIM]
     if cfg.get("warm"):
         parts.append(WARM_CHAIN)
-    if mode == "dinamico" or cfg.get("style") == "dinamico":
+    if cfg.get("style") == "short":
+        parts.append(SHORT_CHAIN)
+    elif mode == "dinamico" or cfg.get("style") == "dinamico":
         parts.append(ENERGY_CHAIN)
     parts.append("loudnorm=I=-16:TP=-1.5:LRA=11")
     return ",".join(parts)

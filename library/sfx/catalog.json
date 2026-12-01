@@ -23,6 +23,34 @@
     "notes": "Muelle suave (humor) · sintetizado con FFmpeg"
   },
   {
+    "file": "real/bolt_108092b3.wav",
+    "tag": "bolt",
+    "license": "CC0",
+    "real": true,
+    "author": "ldezem",
+    "title": "Ratchet - Stahlwille - Tighten 1",
+    "attribution": "\"Ratchet - Stahlwille - Tighten 1\" by ldezem is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/ldezem/sounds/386206",
+    "source": "freesound",
+    "duration_s": 1.48,
+    "notes": "Openverse · freesound · id 108092b3-8eec-460c-ac87-88fb5e37b9ac"
+  },
+  {
+    "file": "real/bolt_fa1552ad.wav",
+    "tag": "bolt",
+    "license": "CC0",
+    "real": true,
+    "author": "dudebrobrodude",
+    "title": "1 Inch Impact Gun.wav",
+    "attribution": "\"1 Inch Impact Gun.wav\" by dudebrobrodude is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/dudebrobrodude/sounds/466716",
+    "source": "freesound",
+    "duration_s": 2.61,
+    "notes": "Openverse · freesound · id fa1552ad-3ca0-46f7-bdf1-778858e8bdad"
+  },
+  {
     "file": "real/camera_3290f0e3.wav",
     "tag": "camera",
     "license": "CC0",
@@ -108,6 +136,48 @@
     "notes": "uisfx · CC0 · sonido de interfaz"
   },
   {
+    "file": "real/impact_4eefa3d1.wav",
+    "tag": "impact",
+    "license": "CC-BY-4.0",
+    "real": true,
+    "author": "MeijstroAudio",
+    "title": "Deep Cinematic Impact",
+    "attribution": "\"Deep Cinematic Impact\" by MeijstroAudio is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "origin_url": "https://freesound.org/people/MeijstroAudio/sounds/377303",
+    "source": "freesound",
+    "duration_s": 2.0,
+    "notes": "Openverse · freesound · id 4eefa3d1-d85b-422a-91dc-3ae12ee26d03"
+  },
+  {
+    "file": "real/impact_a48224d6.wav",
+    "tag": "impact",
+    "license": "CC0",
+    "real": true,
+    "author": "AudioPapkin",
+    "title": "Low impact.wav",
+    "attribution": "\"Low impact.wav\" by AudioPapkin is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/AudioPapkin/sounds/430978",
+    "source": "freesound",
+    "duration_s": 5.22,
+    "notes": "Openverse · freesound · id a48224d6-135b-4a8f-8ee3-dacf515238cf"
+  },
+  {
+    "file": "real/metal_03c0d075.wav",
+    "tag": "metal",
+    "license": "CC0",
+    "real": true,
+    "author": "ingudios",
+    "title": "Metal Creak 4.wav",
+    "attribution": "\"Metal Creak 4.wav\" by ingudios is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/ingudios/sounds/119468",
+    "source": "freesound",
+    "duration_s": 3.14,
+    "notes": "Openverse · freesound · id 03c0d075-809f-47bd-934d-a517aedeeb9a"
+  },
+  {
     "file": "real/paper_ec2e245c.wav",
     "tag": "paper",
     "license": "CC-BY-4.0",
@@ -167,6 +237,34 @@
     "attribution": "",
     "license_url": "",
     "notes": "Pop corto (aparición) · sintetizado con FFmpeg"
+  },
+  {
+    "file": "real/riser_dd07153a.wav",
+    "tag": "riser",
+    "license": "CC0",
+    "real": true,
+    "author": "magnuswaker",
+    "title": "Energy Riser",
+    "attribution": "\"Energy Riser\" by magnuswaker is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/magnuswaker/sounds/522095",
+    "source": "freesound",
+    "duration_s": 1.93,
+    "notes": "Openverse · freesound · id dd07153a-ca3d-4693-a6c8-fbe1338bce06"
+  },
+  {
+    "file": "real/riser_96a9062b.wav",
+    "tag": "riser",
+    "license": "CC0",
+    "real": true,
+    "author": "Rizzard",
+    "title": "Riser",
+    "attribution": "\"Riser\" by Rizzard is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/Rizzard/sounds/561207",
+    "source": "freesound",
+    "duration_s": 2.0,
+    "notes": "Openverse · freesound · id 96a9062b-be8d-42ae-aacc-f64d3a34294a"
   },
   {
     "file": "real/rumble_10b25788.wav",
@@ -229,6 +327,20 @@
     "notes": "Golpe grave (impacto) · sintetizado con FFmpeg"
   },
   {
+    "file": "real/thunder_98706afe.wav",
+    "tag": "thunder",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "infopablo",
+    "title": "thunder 1.wav",
+    "attribution": "\"thunder 1.wav\" by infopablo is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://freesound.org/people/infopablo/sounds/21887",
+    "source": "freesound",
+    "duration_s": 9.61,
+    "notes": "Openverse · freesound · id 98706afe-075d-4786-87b6-a0a47f6c18c5"
+  },
+  {
     "file": "real/tick_d4ea3ac7.wav",
     "tag": "tick",
     "license": "CC0",
@@ -278,6 +390,34 @@
     "source": "freesound",
     "duration_s": 38.62,
     "notes": "Openverse · freesound · consulta «water rushing river»"
+  },
+  {
+    "file": "real/welding_8ad1a9f1.wav",
+    "tag": "welding",
+    "license": "CC0",
+    "real": true,
+    "author": "weaveofkev",
+    "title": "Welding_Electric Sparks.wav",
+    "attribution": "\"Welding_Electric Sparks.wav\" by weaveofkev is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/weaveofkev/sounds/396240",
+    "source": "freesound",
+    "duration_s": 4.5,
+    "notes": "Openverse · freesound · id 8ad1a9f1-d498-4883-a753-e27aaa7989e3"
+  },
+  {
+    "file": "real/welding_f02944db.wav",
+    "tag": "welding",
+    "license": "CC0",
+    "real": true,
+    "author": "squashy555",
+    "title": "Arc Welding.wav",
+    "attribution": "\"Arc Welding.wav\" by squashy555 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/squashy555/sounds/256915",
+    "source": "freesound",
+    "duration_s": 19.65,
+    "notes": "Openverse · freesound · id f02944db-2c70-40aa-a439-6803b941b079"
   },
   {
     "file": "real/whoosh_f1dc6045.wav",
@@ -341,5 +481,19 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "origin_url": "https://uisfx.com",
     "notes": "uisfx · CC0 · sonido de interfaz"
+  },
+  {
+    "file": "real/wind_d9773f1f.wav",
+    "tag": "wind",
+    "license": "CC0",
+    "real": true,
+    "author": "Nox_Sound",
+    "title": "Ambiance_Wind_Strong_Warehouse_Loop.wav",
+    "attribution": "\"Ambiance_Wind_Strong_Warehouse_Loop.wav\" by Nox_Sound is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "origin_url": "https://freesound.org/people/Nox_Sound/sounds/591664",
+    "source": "freesound",
+    "duration_s": 24.0,
+    "notes": "Openverse · freesound · id d9773f1f-174d-48ab-9482-fb48f6e32b42"
   }
 ]

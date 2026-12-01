@@ -37,6 +37,34 @@
     "notes": "Acorde lento sintetizado con FFmpeg. Provisional hasta tener pistas de la Biblioteca de audio."
   },
   {
+    "file": "real/epic_9c2a001e_w30.wav",
+    "tag": "epic",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "Hyperreal",
+    "title": "Prologue",
+    "attribution": "\"Prologue\" by Hyperreal is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://www.jamendo.com/track/1076983",
+    "source": "jamendo",
+    "duration_s": 96.0,
+    "notes": "Openverse · jamendo · id 9c2a001e-31c0-44b4-8e7b-9c9fa03f2e4d · fragmento 0:30–1:10 (elegido con Earshot: 'triumphant and heroic', 144 BPM)"
+  },
+  {
+    "file": "real/tension_low_1691990d.wav",
+    "tag": "hiphop",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "recyclesound",
+    "title": "Status Quo",
+    "attribution": "\"Status Quo\" by recyclesound is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://www.jamendo.com/track/1531755",
+    "source": "jamendo",
+    "duration_s": 164.0,
+    "notes": "Openverse · jamendo · consulta «dark cinematic» · Reetiquetada: Earshot la oye como 'hip hop beat with heavy bass', no como tensión."
+  },
+  {
     "file": "own_investigation_01.wav",
     "tag": "investigation",
     "license": "own",
@@ -67,20 +95,6 @@
     "attribution": "",
     "license_url": "",
     "notes": "Pulso alegre sintetizado con FFmpeg (modalidad dinámica). Provisional."
-  },
-  {
-    "file": "real/tension_low_1691990d.wav",
-    "tag": "hiphop",
-    "license": "CC-BY-3.0",
-    "real": true,
-    "author": "recyclesound",
-    "title": "Status Quo",
-    "attribution": "\"Status Quo\" by recyclesound is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
-    "license_url": "https://creativecommons.org/licenses/by/3.0/",
-    "origin_url": "https://www.jamendo.com/track/1531755",
-    "source": "jamendo",
-    "duration_s": 164.0,
-    "notes": "Openverse · jamendo · consulta «dark cinematic» · Reetiquetada: Earshot la oye como 'hip hop beat with heavy bass', no como tensión."
   },
   {
     "file": "real/tension_low_c37c19bc.wav",
