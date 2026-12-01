@@ -175,13 +175,23 @@ class Handler(BaseHTTPRequestHandler):
             except (ConnectionResetError, BrokenPipeError):
                 pass
 
+    def allowed_hosts(self) -> set[str]:
+        port = self.server.server_address[1]
+        return {f"127.0.0.1:{port}", f"localhost:{port}"}
+
+    def host_ok(self) -> bool:
+        """Defensa frente a DNS rebinding: solo se atiende si Host es exactamente 127.0.0.1/localhost:puerto."""
+        return self.headers.get("Host", "") in self.allowed_hosts()
+
     def same_origin(self) -> bool:
+        """POST: exige un Origin de la lista permitida (no se compara con Host, que el atacante controla)."""
         origin = self.headers.get("Origin")
-        host = self.headers.get("Host", "")
-        return origin is None or urlparse(origin).netloc == host
+        return bool(origin) and origin in {f"http://{h}" for h in self.allowed_hosts()}
 
     # ── rutas ──
     def do_GET(self):
+        if not self.host_ok():
+            return self.send_json({"error": "host no permitido"}, 403)
         try:
             self._get()
         except Exception as exc:  # noqa: BLE001
@@ -223,6 +233,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"error": "proyecto no encontrado"}, 404)
 
     def do_POST(self):
+        if not self.host_ok():
+            return self.send_json({"error": "host no permitido"}, 403)
         try:
             self._post()
         except Exception as exc:  # noqa: BLE001
