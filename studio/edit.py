@@ -252,7 +252,8 @@ def run(project: Project, encoder: str = "x264", only_clips: bool = False) -> Pa
         out = clips_dir / f"{row['id']}.mp4"
         # caché: si el segmento, su duración, su voz y la versión visual no cambiaron, se reutiliza el clip
         voice = project.path("audio", "voice", f"{row['id']}.wav")
-        sig = hashlib.sha1(json.dumps([segs[row["id"]], round(length, 3), VISUAL_VERSION,
+        visual_seg = {k: v for k, v in segs[row["id"]].items() if k != "audio"}  # el audio no cambia la imagen
+        sig = hashlib.sha1(json.dumps([visual_seg, round(length, 3), VISUAL_VERSION,
                                        voice.stat().st_mtime if voice.exists() else 0],
                                       ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         sig_file = out.with_suffix(".sig")

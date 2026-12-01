@@ -94,7 +94,9 @@ def music_track(project: Project, timeline: list[dict]) -> Path | None:
     used = {}
     track = np.zeros(int(round(total * SR)), dtype=np.float32)
     for b in blocks:
-        options = [c for c in cat if c["tag"] == b["tag"]]
+        options = [c for c in cat if c["tag"] == b["tag"] and (LIBRARY / "music" / c["file"]).exists()]
+        real = [c for c in options if c.get("real")]
+        options = real or options  # grabaciones reales primero; la síntesis propia solo como respaldo
         if not options:
             print(f"  aviso: no hay música con etiqueta '{b['tag']}' en library/music/catalog.json "
                   f"(segmentos {b['ids'][0]}–{b['ids'][-1]} sin música)")
@@ -128,7 +130,14 @@ def sfx_track(project: Project, timeline: list[dict]) -> Path | None:
     """Efectos por segmento: audio.sfx = ["pop", {"tag": "whoosh", "at": 0.0, "gain": -3}, ...].
     'at' = segundos desde el inicio del segmento (por defecto 0.15). Sin ducking: son puntuales."""
     cat_path = LIBRARY / "sfx" / "catalog.json"
-    cat = {c["tag"]: c for c in json.loads(cat_path.read_text(encoding="utf-8"))} if cat_path.exists() else {}
+    by_tag: dict[str, list[dict]] = {}
+    for c in (json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else []):
+        if (LIBRARY / "sfx" / c["file"]).exists():  # en un clon nuevo las grabaciones aún no están descargadas
+            by_tag.setdefault(c["tag"], []).append(c)
+    for tag, items in by_tag.items():  # reales primero; síntesis solo si no hay grabación
+        real = [c for c in items if c.get("real")]
+        by_tag[tag] = real or items
+    cat = {tag: items[0] for tag, items in by_tag.items()}  # (compatibilidad: usado al registrar)
     segs = {s["id"]: s for s in project.segments}
     total = int(round(sum(r["duration"] for r in timeline) * SR))
     track = np.zeros(total, dtype=np.float32)
@@ -136,7 +145,9 @@ def sfx_track(project: Project, timeline: list[dict]) -> Path | None:
     for r in timeline:
         for item in (segs[r["id"]].get("audio") or {}).get("sfx", []) or []:
             item = {"tag": item} if isinstance(item, str) else item
-            entry = cat.get(item["tag"])
+            options = by_tag.get(item["tag"]) or []
+            # varía entre grabaciones de la misma etiqueta según el segmento (no siempre el mismo whoosh)
+            entry = options[sum(map(ord, r["id"] + item["tag"])) % len(options)] if options else None
             if not entry:
                 print(f"  aviso: efecto '{item['tag']}' no está en library/sfx/catalog.json ({r['id']})")
                 continue
@@ -148,17 +159,22 @@ def sfx_track(project: Project, timeline: list[dict]) -> Path | None:
             e = min(total, s + len(data))
             if s < total:
                 track[s:e] += data[: e - s] * gain
-                used.setdefault(item["tag"], []).append(r["id"])
+                used.setdefault(entry["file"], (entry, []))[1].append(r["id"])
     if not used:
         return None
-    for tag, ids in used.items():
-        register_music(project, cat[tag], ids, folder="sfx")
+    for _file, (entry, ids) in used.items():  # se acredita exactamente el archivo que sonó
+        register_music(project, entry, ids, folder="sfx")
     out = project.path("build", "sfx_track.wav")
     sf.write(out, track, SR, subtype="PCM_24")
     return out
 
 
 def run(project: Project) -> dict:
+    project.path("build", "audio_assets.json").unlink(missing_ok=True)  # cada mezcla registra lo que usa ahora
+    board = project.board  # y las referencias de audio del storyboard se recalculan
+    for s in board.get("segments", []):
+        (s.get("audio") or {}).pop("asset_ids", None)
+    project.write("storyboard.json", board)
     timeline = build_timeline(project)
     voice = voice_track(project, timeline)
     music = music_track(project, timeline)

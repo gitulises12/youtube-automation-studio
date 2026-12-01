@@ -4,3 +4,5 @@
 qwen-tts==0.1.1
 soundfile==0.14.0
 transformers==4.57.3
+# Revisión de audio (Earshot, Leon Lin, MIT), instalar en .venv-qwen:
+# .venv-qwen\Scripts\python -m pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"

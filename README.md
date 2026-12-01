@@ -12,7 +12,7 @@ De la idea al vídeo final: investigación con fuentes → verificación indepen
 | Guion | `documentary-scriptwriter`; validador de estructura, ritmo y estilo |
 | Voz | **Qwen3-TTS** (Apache-2.0) en CPU, reanudable; respaldo Kokoro/Piper. Conversión de cifras, fechas y siglas a texto pronunciable con concordancia de género |
 | Visuales | Fotos de archivo con licencia verificada (Wikimedia Commons), diagramas y mapas animados, y **dibujos animados generados por código** (personaje con esqueleto articulado, boca sincronizada con la voz, mirada, cámara virtual) |
-| Audio | Mezcla con *ducking*, efectos propios y normalización a −14 LUFS |
+| Audio | Efectos y música **grabados** con licencia libre (Openverse, uisfx) con créditos automáticos, *ducking*, −14 LUFS y revisión de sincronía con Earshot |
 | Montaje | FFmpeg: Ken Burns suave, transiciones, rótulos, caché de escenas, exportación 1080p (x264 o Intel QSV) |
 | Subtítulos | Texto exacto del guion alineado al audio con faster-whisper |
 | Publicación | Miniaturas A/B, capítulos con tiempos reales, créditos de licencias; subida siempre en **privado** |
@@ -59,6 +59,11 @@ python -m venv .venv-qwen
 .venv\Scripts\python scripts\check_environment.py
 .venv\Scripts\python scripts\selftest.py
 .venv\Scripts\python scripts\install_skills.py
+.venv\Scripts\python scripts\install_third_party_skills.py   # GSAP, Earshot, Real SFX, Openverse, Remotion, HyperFrames
+
+# 6. Sonido real con licencia libre (Openverse CC0/CC BY + uisfx CC0)
+.venv\Scripts\python -m studio.sfx_library build
+.venv\Scripts\python -m studio.sfx_library uisfx %USERPROFILE%\.claude\skills\real-sfx\vendor\node_modules\uisfx\sounds
 ```
 
 El modelo de Qwen3-TTS (~2,4 GB) se descarga solo la primera vez que generas voz.
@@ -95,6 +100,8 @@ projects/        (no versionado) un documental = una carpeta autocontenida
 
 `production-manager` · `youtube-research` · `documentary-fact-checker` · `documentary-scriptwriter` · `cinematic-storyboard` · `voice-and-audio` · `automated-video-editor` · `thumbnail-and-packaging` · `youtube-compliance` · `youtube-analytics`
 
+De terceros (ver [`third_party/README.md`](third_party/README.md)): **GSAP** (8), **Earshot** y **real-sound**, **Real SFX**, **Openverse SFX**, **Remotion** (14) y **HyperFrames** (9).
+
 ## Principios
 
 - **Rigor:** ninguna cifra entra en el guion sin fuente; un verificador independiente revisa la investigación.
@@ -104,6 +111,6 @@ projects/        (no versionado) un documental = una carpeta autocontenida
 
 ## Licencias de terceros
 
-Fuentes IBM Plex (SIL OFL 1.1, `library/fonts/OFL.txt`) · Natural Earth (dominio público, se descarga) · Qwen3-TTS (Apache-2.0) · Kokoro-82M (Apache-2.0) · voces Piper (licencia en cada MODEL_CARD) · FFmpeg (LGPL/GPL, instalado aparte). La música y los efectos de `scripts/make_sfx.py` son síntesis propia.
+Fuentes IBM Plex (SIL OFL 1.1, `library/fonts/OFL.txt`) · Natural Earth (dominio público, se descarga) · Qwen3-TTS (Apache-2.0) · Kokoro-82M (Apache-2.0) · voces Piper (licencia en cada MODEL_CARD) · FFmpeg (LGPL/GPL, instalado aparte). La música y los efectos de `scripts/make_sfx.py` son síntesis propia (respaldo). `studio/sfx_library.py` descarga grabaciones reales de Openverse (CC0 / CC BY / dominio público; cada una con su atribución en el catálogo) e importa sonidos de interfaz de [uisfx](https://uisfx.com) (CC0). Revisión de audio local con [Earshot](https://github.com/Leonxlnx/earshot) (MIT).
 
 El código de este repositorio no tiene licencia de uso abierta: todos los derechos reservados.

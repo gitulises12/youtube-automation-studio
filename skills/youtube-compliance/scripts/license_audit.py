@@ -16,7 +16,7 @@ for _s in (sys.stdout, sys.stderr):  # consola de Windows (cp1252): forzar UTF-8
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
-ALLOWED = re.compile(r"^(PD|PD-USGov|PD-old|CC0|CC-BY-(2\.0|3\.0|4\.0)|CC-BY-SA-(2\.0|3\.0|4\.0)|"
+ALLOWED = re.compile(r"^(PD|PD-USGov|PD-old|CC0|CC-BY-(1\.0|2\.0|2\.5|3\.0|4\.0)|CC-BY-SA-(1\.0|2\.0|2\.5|3\.0|4\.0)|"
                      r"Pexels|Pixabay|YT-AudioLibrary|own|generated)$")
 NEEDS_CREDIT = re.compile(r"^(CC-BY|YT-AudioLibrary)")
 COURTESY_CREDIT = {"PD-USGov", "PD", "PD-old", "CC0"}  # no obligatorio, pero buena práctica

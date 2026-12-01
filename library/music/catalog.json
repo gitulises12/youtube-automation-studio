@@ -1,21 +1,31 @@
 [
   {
-    "file": "own_tension_low_01.wav",
-    "tag": "tension_low",
-    "license": "own",
-    "author": "YouTube Automation Studio",
-    "attribution": "",
-    "license_url": "",
-    "notes": "Drone sintetizado con FFmpeg (senos + ruido marrón). Provisional para pruebas."
+    "file": "real/aftermath_5193aa1b.wav",
+    "tag": "aftermath",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "Alexander Blu",
+    "title": "Sad Piano",
+    "attribution": "\"Sad Piano\" by Alexander Blu is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://www.jamendo.com/track/1476512",
+    "source": "jamendo",
+    "duration_s": 201.0,
+    "notes": "Openverse · jamendo · consulta «sad piano»"
   },
   {
-    "file": "own_investigation_01.wav",
-    "tag": "investigation",
-    "license": "own",
-    "author": "YouTube Automation Studio",
-    "attribution": "",
-    "license_url": "",
-    "notes": "Pulso grave sintetizado con FFmpeg (senos + ruido rosa). Provisional hasta tener pistas de la Biblioteca de audio."
+    "file": "real/aftermath_0c3eb077.wav",
+    "tag": "aftermath",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "Rivers and Leaves",
+    "title": "Kissing Streams",
+    "attribution": "\"Kissing Streams\" by Rivers and Leaves is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://www.jamendo.com/track/1665671",
+    "source": "jamendo",
+    "duration_s": 221.0,
+    "notes": "Openverse · jamendo · consulta «sad piano»"
   },
   {
     "file": "own_aftermath_01.wav",
@@ -27,6 +37,29 @@
     "notes": "Acorde lento sintetizado con FFmpeg. Provisional hasta tener pistas de la Biblioteca de audio."
   },
   {
+    "file": "own_investigation_01.wav",
+    "tag": "investigation",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Pulso grave sintetizado con FFmpeg (senos + ruido rosa). Provisional hasta tener pistas de la Biblioteca de audio."
+  },
+  {
+    "file": "real/playful_ea4ef155.wav",
+    "tag": "playful",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "Jesse Keller",
+    "title": "Lucky Acoustic",
+    "attribution": "\"Lucky Acoustic\" by Jesse Keller is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://www.jamendo.com/track/1540859",
+    "source": "jamendo",
+    "duration_s": 202.0,
+    "notes": "Openverse · jamendo · consulta «happy upbeat acoustic»"
+  },
+  {
     "file": "own_playful_01.wav",
     "tag": "playful",
     "license": "own",
@@ -34,5 +67,42 @@
     "attribution": "",
     "license_url": "",
     "notes": "Pulso alegre sintetizado con FFmpeg (modalidad dinámica). Provisional."
+  },
+  {
+    "file": "real/tension_low_1691990d.wav",
+    "tag": "tension_low",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "recyclesound",
+    "title": "Status Quo",
+    "attribution": "\"Status Quo\" by recyclesound is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://www.jamendo.com/track/1531755",
+    "source": "jamendo",
+    "duration_s": 164.0,
+    "notes": "Openverse · jamendo · consulta «dark cinematic»"
+  },
+  {
+    "file": "real/tension_low_c37c19bc.wav",
+    "tag": "tension_low",
+    "license": "CC-BY-3.0",
+    "real": true,
+    "author": "Hyperreal",
+    "title": "Dawning of Darkness",
+    "attribution": "\"Dawning of Darkness\" by Hyperreal is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "origin_url": "https://www.jamendo.com/track/1076982",
+    "source": "jamendo",
+    "duration_s": 183.0,
+    "notes": "Openverse · jamendo · consulta «dark cinematic»"
+  },
+  {
+    "file": "own_tension_low_01.wav",
+    "tag": "tension_low",
+    "license": "own",
+    "author": "YouTube Automation Studio",
+    "attribution": "",
+    "license_url": "",
+    "notes": "Drone sintetizado con FFmpeg (senos + ruido marrón). Provisional para pruebas."
   }
 ]
