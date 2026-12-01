@@ -17,7 +17,8 @@ for _s in (sys.stdout, sys.stderr):  # consola de Windows (cp1252): forzar UTF-8
 WPS = 2.5  # palabras por segundo de narración (≈150 ppm)
 PARTS = {"gancho", "contexto", "desarrollo", "giro", "climax", "consecuencias", "cierre", "pregunta"}
 VISUAL_TYPES = {"archive_image", "archive_video", "map", "timeline", "diagram", "chart",
-                "title_card", "generated_art", "ai_image", "cartoon", "kinetic_text", "question_card"}
+                "title_card", "generated_art", "ai_image", "cartoon", "kinetic_text", "question_card",
+                "hyperframes"}  # hyperframes = escena HTML+GSAP renderizada con HyperFrames (formato short)
 NEEDS_ASSET = {"archive_image", "archive_video"}
 NEEDS_GENERATOR = {"map", "timeline", "chart", "diagram", "cartoon", "kinetic_text", "question_card"}
 NEEDS_PROMPT = {"ai_image", "generated_art"}

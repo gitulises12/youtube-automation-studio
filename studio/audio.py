@@ -156,6 +156,12 @@ def sfx_track(project: Project, timeline: list[dict]) -> Path | None:
                 data = data.mean(axis=1)
             gain = 10 ** ((SFX_GAIN_DB + float(item.get("gain", 0))) / 20)
             s = int(round((r["start"] + float(item.get("at", 0.15))) * SR))
+            # golpes y barridos cortos: el PICO cae en 'at' (una grabación real puede tardar 0,3 s en llegar al golpe);
+            # los efectos largos (retumbos, ambientes) empiezan en 'at'. Earshot lo comprueba ("sfx … OK").
+            lead = int(np.abs(data).argmax())
+            if item.get("align", "peak" if len(data) <= 2.5 * SR else "start") == "peak" and lead > int(0.03 * SR):
+                cut = max(0, lead - s - int(0.01 * SR)) if s < lead else 0
+                s, data = max(0, s - lead + int(0.01 * SR)), data[cut:]
             e = min(total, s + len(data))
             if s < total:
                 track[s:e] += data[: e - s] * gain

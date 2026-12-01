@@ -22,7 +22,8 @@ def run(project: Project) -> dict:
     def check(name, ok, detail):
         checks.append((name, ok, detail))
 
-    check("Resolución", (int(v["width"]), int(v["height"])) == (1920, 1080), f"{v['width']}x{v['height']}")
+    want = tuple(project.meta.get("resolution") or (1920, 1080))  # shorts: 1080x1920
+    check("Resolución", (int(v["width"]), int(v["height"])) == want, f"{v['width']}x{v['height']}")
     check("FPS", abs(num / den - 30) < 0.01, f"{num / den:.2f}")
     check("Códec de vídeo", v["codec_name"] == "h264" and v.get("pix_fmt") == "yuv420p",
           f"{v['codec_name']} {v.get('profile', '')} {v.get('pix_fmt')}")
